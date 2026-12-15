@@ -7,6 +7,8 @@ import { BotonWhatsApp } from "../components/WhatsApp";
 import { articulos, fechaLarga } from "../lib/blog";
 import { categorias, destacados, enlaceWhatsApp, negocio, productos, productosDeCategoria } from "../lib/catalogo";
 import { Seo, ldOrganizacion, ldSitioWeb } from "../lib/seo";
+import { BloqueEventosGA4 } from "../components/BloqueEventosGA4";
+import { DEMO } from "../lib/catalogo";
 
 const SECUNDARIO = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-perla/40 px-8 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-perla hover:border-oro hover:text-oro";
 const VALORES = ["Elegancia", "Feminidad", "Modernidad", "Confianza", "Comodidad"];
@@ -74,6 +76,9 @@ export default function Inicio() {
           ))}
         </div>
       </section>
+
+      {/* Solo en el boceto: acceso visible a los eventos GA4 */}
+      {DEMO && <BloqueEventosGA4 />}
 
       {/* Nuevas tendencias */}
       <section className="contenedor grid items-center gap-14 py-24 md:grid-cols-2" aria-labelledby="titulo-tendencias">

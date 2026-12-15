@@ -120,4 +120,12 @@ describe("panel de eventos GA4 (solo prototipo)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Abrir el panel flotante" }));
     expect(await screen.findByTestId("panel-ga4")).toBeTruthy();
   });
+
+  it("inicio del boceto: muestra el bloque «Mira lo que mide la tienda» con acceso a los eventos GA4", async () => {
+    render(<MemoryRouter><CarritoProvider><App /></CarritoProvider></MemoryRouter>);
+    const bloque = await screen.findByTestId("bloque-ga4-inicio");
+    expect(within(bloque).getByRole("link", { name: "Ver eventos GA4" }).getAttribute("href")).toBe("/eventos-ga4");
+    expect(within(bloque).getByRole("button", { name: "Abrir el panel en vivo" })).toBeTruthy();
+    expect(bloque.textContent).toContain("22");
+  });
 });

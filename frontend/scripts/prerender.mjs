@@ -74,3 +74,5 @@ writeFileSync(resolve(dist, "_headers"), `/*
 
 rmSync(resolve(raiz, "dist-ssr"), { recursive: true, force: true });
 console.log(`Prerender listo: ${rutas.length + 2} páginas, sitemap con ${rutasIndexables.length} URL.`);
+console.log(demo ? "Modo: BOCETO (VITE_DEMO=1) · franja de aviso, pago simulado y apartado Eventos GA4 incluidos."
+  : "Modo: TIENDA REAL (sin VITE_DEMO=1) · el apartado Eventos GA4 NO se incluye.");
